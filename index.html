@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilikula Heritage Blog | Tulunadu Rediscovers its Soul</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --earth-red: #8B4513;
+            --teak-dark: #3E2723;
+            --ochre-warm: #E6CBB1;
+            --bone-cream: #F4F1EA; 
+            --paper-white: #FFFFFF;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --accent-gold: #D4AF37;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Work Sans', sans-serif;
+            background-color: var(--bone-cream);
+            color: var(--text-main);
+            line-height: 1.8;
+            font-weight: 300;
+            padding: 40px 20px;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--teak-dark);
+            margin: 0;
+        }
+
+        p { 
+            margin: 0 0 1.8rem; 
+            font-size: 1.1rem;
+        }
+
+        .crimson-text { font-family: 'Crimson Pro', serif; font-weight: 600; color: var(--earth-red); }
+        .playfair-text { font-family: 'Playfair Display', serif; font-style: italic; color: var(--earth-red); }
+
+        /* Main Editorial Container */
+        .main-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: var(--paper-white);
+            padding: 60px 80px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+        }
+
+        section {
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        /* Header / Hero Section */
+        header {
+            text-align: center;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-gold);
+            margin: 30px auto 0;
+            border-radius: 2px;
+        }
+
+        header h1 {
+            font-size: 3.8rem;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        header p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .gps-data {
+            font-size: 0.85rem;
+            color: #999;
+            text-align: center;
+            margin-top: -20px;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Content Styling */
+        section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        section h3 {
+            font-size: 1.6rem;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            color: var(--earth-red);
+        }
+
+        .section-desc {
+            font-size: 1.15rem;
+            color: var(--text-main);
+        }
+
+        /* Drop cap for first paragraph */
+        #introduction p:first-of-type::first-letter {
+            float: left;
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            line-height: 0.8;
+            padding-right: 12px;
+            padding-top: 8px;
+            color: var(--earth-red);
+        }
+
+        /* Modern Grid Layout for Media */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        /* 3-Column layout specifically for portrait items (Clay Section) */
+        .media-grid.potter-video {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        /* Single column for the 3rd section to make it look editorial */
+        .media-grid.mixed-grid figure:first-child {
+            grid-column: span 2;
+        }
+
+        .media-grid figure {
+            margin: 0;
+            background-color: var(--paper-white);
+            padding: 12px;
+            border: 1px solid #EAEAEA;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .media-grid figure:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+        }
+
+        /* PREVENTS GEO-TAGS FROM BEING CUT OFF */
+        .media-grid img, 
+        .media-grid video {
+            width: 100%;
+            height: 380px; 
+            object-fit: contain; /* This tells the browser to fit the WHOLE image inside the box */
+            border-radius: 8px;
+            display: block;
+            background-color: var(--paper-white);
+        }
+
+        .media-grid.potter-video img, 
+        .media-grid.potter-video video {
+            height: 460px; /* Gives portrait images more vertical room */
+        }
+
+        figcaption {
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 400;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: left;
+            margin-top: 15px;
+            line-height: 1.5;
+            padding: 0 5px;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 850px) {
+            .main-container {
+                padding: 40px 30px;
+            }
+            .media-grid.potter-video {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .media-grid.potter-video figure:last-child {
+                grid-column: span 2; 
+            }
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 0; background-color: var(--paper-white); }
+            .main-container { padding: 30px 20px; border-radius: 0; box-shadow: none; }
+            header h1 { font-size: 2.8rem; }
+            .media-grid, .media-grid.potter-video { grid-template-columns: 1fr; }
+            .media-grid.mixed-grid figure:first-child, 
+            .media-grid.potter-video figure:last-child { grid-column: span 1; }
+            .media-grid img, .media-grid video { height: auto; max-height: 450px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+
+        <header>
+            <h1><span class="playfair-text">Rediscovers</span> its <span class="playfair-text">Soul</span></h1>
+            <p>Our journey to the Pilikula Heritage and Artisan Villages. Exploring the woodwork, the rhythm of the earth, and living legacies.</p>
+        </header>
+
+        <p class="gps-data">Captured on Friday, 24/04/2026</p>
+
+        <section id="introduction">
+            <p class="section-desc">Pilikula Nisargadhama, just outside Mangaluru, is not merely a destination. It is an anchor to the grand soul of coastal Karnataka, known locally as Tulunadu. Our visit, undertaken on <span class="playfair-text">April 24th, 2026</span>, was an effort to rediscover the engineering marvels, societal commitments, and ancient arts that once defined local life. It was a grounding experience that connected our academic learning to something deeply meaningful, showcasing a living legacy that still breathes today.</p>
+        </section>
+
+        <!-- Section 1: The Guthu House -->
+        <section id="guthu-house">
+            <h2>Step into Grandeur: The Guthu House</h2>
+            <p class="section-desc">The central masterpiece of the Heritage Village is the restored Guthu House, a traditional manor that belonged to land owning families. Its presence is grand, constructed from local materials like laterite stone walls, massive teak and rosewood pillars, and extensive tiled roofs that rise across courtyards. Every corner whispers stories of prestige, protection, and extended family living.</p>
+            
+            <p>Walking through, one feels the intricate engineering of the main entrance hall and the massive ceiling. Its self sufficient agricultural base is visible everywhere. We saw large pots known as <em>bharani</em> for storage, and the traditional tools required for paddy processing and pounding rice. This was not a museum setup. It was a testament to the grand, self sufficient history of Tulunadu.</p>
+
+            <div class="media-grid">
+                <figure>
+                    <img src="https://res.cloudinary.com/dputohust/image/upload/v1777809543/IMG_0387_nv3kfk.jpg" alt="Student Team AREA 51 in front of the restored Pilikula Guthu House">
+                    <figcaption><strong>The Arrival:</strong> Student Team in front of the magnificent restored Pilikula Guthu House.</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://res.cloudinary.com/dputohust/image/upload/v1777809538/IMG_0385_ylhtov.jpg" alt="Interior of Pilikula Guthu House displaying traditional tools, including stone grinding tools and bharani pots">
+                    <figcaption><strong>Agricultural Roots:</strong> A courtyard filled with traditional tools, including stone grinders, terracotta bharani pots, and a large rice pounding mortar.</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://res.cloudinary.com/dputohust/image/upload/v1777809539/IMG_0381_kafoob.jpg" alt="Traditional Guthu House Kitchen area with storage pots and mud stove 'ole'">
+                    <figcaption><strong>The Manor's Heart:</strong> The traditional kitchen with storage shelves, copper vessels, and the open mud stove known as an ole.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Section 2: Cultural Performance -->
+        <section id="cultural-performance">
+            <h2>The Pulse of Art: Yakshagana & Rural Life</h2>
+            <p class="section-desc">Heritage lives not just in architecture but in performance. Deep within the grounds, near the grand Guthu House entrance, we found a dedicated circular structure. Inside, the soul of classical folk theater known as <span class="crimson-text">Yakshagana</span> beat in rhythmic synchronization. We saw the vibrant, otherworldly costumes, the stylized masks, and the tools of the musicians. </p>
+
+            <div class="media-grid">
+                <figure>
+                    <img src="https://res.cloudinary.com/dputohust/image/upload/v1777809552/IMG_0384_e54aor.jpg" alt="Yakshagana performers with elaborate masks and costumes inside a traditional performance arena">
+                    <figcaption><strong>The Theatre:</strong> Inside the circular performance house showcasing elaborate classical folk theater with Yakshagana masks and vibrant costumes.</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://res.cloudinary.com/dputohust/image/upload/v1777809718/IMG_0400_ffqgph.jpg" alt="A close-up of a native white bull with very long horns near the performance and native life structures">
+                    <figcaption><strong>Native Life:</strong> An impressive close-up of one of the native white bulls with long horns, standing near the traditional structures.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Section 3: Artisan Village -->
+        <section id="artisan-village">
+            <h2>Living Legacies: The Artisan Village</h2>
+            <p class="section-desc">Adjacent to the grandiose past, we found the living pulse of craft. The Pilikula Artisan Village is a dedicated space where traditional skills are not just displayed but <span class="crimson-text">practiced</span>. Here, the ancestral rhythm of creation finds its dedicated practitioners in sheltered workshops, preserving crafts that are dying outside. This was the core of local activities that the village aims to preserve and automate through knowledge sharing.</p>
+
+            <h3>The Rhythm of Clay: The Potter and Figurine Artist</h3>
+            <p class="section-desc">We began at the pottery workshop. A master potter demonstrated the throwing process at a traditional wheel, which is a large stone disk set in a sheltered workshop with brick pillars supporting the tiled roof. It was a powerful act of creation from simple, refined earth. Near him, an elderly artisan woman shared her mastery with a broad smile. She held two beautifully detailed, small terracotta figurines, which she created with delicate hand tools. Each figure told a specific local story, serving as a unique and affecting form of clay expression.</p>
+            
+            <div class="media-grid potter-video">
+                <figure>
+                    <video controls>
+                        <source src="https://res.cloudinary.com/dputohust/video/upload/v1777809831/943D1C95-6709-425B-B7DE-95B951107933_Copy_dthgmp.mov" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <figcaption><strong>The Wheel:</strong> The traditional throw wheel pottery process demonstrated live.</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://res.cloudinary.com/dputohust/image/upload/v1777809543/IMG_0393_wyczgq.jpg" alt="A potter working at a traditional throwing wheel inside a sheltered brick workshop">
+                    <figcaption><strong>From Earth:</strong> A potter working at a traditional throwing wheel inside the brick workshop.</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://res.cloudinary.com/dputohust/image/upload/v1777809556/IMG_0398_dsqi2d.jpg" alt="An elderly artisan woman holding two beautifully detailed terracotta figurines">
+                    <figcaption><strong>Mastery:</strong> An artisan woman sharing her craft with beautifully detailed terracotta figurines.</figcaption>
+                </figure>
+            </div>
+
+            <h3>Steel, Wood, and Traditional Oils</h3>
+            <p class="section-desc">As we explored further, the rhythm of metalwork and woodwork echoed through the village. We met a master craftsman sitting at the traditional steps, working diligently to sharpen a sickle with his metalworking tools. Near him, a woman expertly operated a traditional wooden and metal rotary mill. She was extracting oil from sesame seeds, known locally as ellu, using this age old mechanism under a circular thatched roof structure. It is a powerful example of local technology.</p>
+
+            <div class="media-grid mixed-grid">
+                <figure>
+                    <img src="https://res.cloudinary.com/dputohust/image/upload/v1777809547/IMG_0401_cew0st.jpg" alt="A woman operating a traditional rotary mill under a circular thatched-roof structure">
+                    <figcaption><strong>Extracting Ellu Oil:</strong> A woman operating a traditional rotary mill to extract sesame oil, housed under a circular thatched roof structure.</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://res.cloudinary.com/dputohust/image/upload/v1777809554/IMG_0402_anhk5l.jpg" alt="An artisan working with metal and woodcrafting tools while sitting on steps of a traditional structure">
+                    <figcaption><strong>Steel and Sparks:</strong> A master craftsman sitting at the steps, diligently sharpening a traditional sickle.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section id="conclusion">
+            <p class="section-desc">Pilikula is not just a destination. It is the Living Soul of Tulunadu. It showed us that while we strive for innovation, the foundation of community, self sufficiency, and art is what gives any innovation a human scale. This experience fundamentally grounded our engineering commitment to work for local causes. These are legacies waiting for us to find them, appreciate them, and through proper support and technology, keep them breathing for generations to come. We call everyone to visit and support this incredible place.</p>
+        </section>
+
+    </div>
+
+</body>
+</html>
